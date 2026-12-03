@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Environment / secrets
+.env
+.env.*
+
+# Editor
+.vscode/
+.idea/
+
+# Deploy
+.vercel/
+node_modules/
