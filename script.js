@@ -1,5 +1,4 @@
 const PHONE_NUMBER = '9167671869';
-const BRAND_GREEN = '#67BD43';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
@@ -108,8 +107,6 @@ new Swiper('.mySwiper', {
     pagination: {
         el: '.swiper-pagination',
         clickable: true,
-        renderBullet: (index, className) =>
-            `<span class="${className}" style="background-color: ${BRAND_GREEN};"></span>`,
     },
 });
 
@@ -363,16 +360,56 @@ if ('IntersectionObserver' in window) {
 }
 
 
+// ----- Contact form: send without leaving the page -----
+// Without JavaScript the form still posts to Formspree the normal way.
+
+const contactForm = document.querySelector('.contact-form');
+
+if (contactForm) {
+    const status = contactForm.querySelector('.contact-status');
+    const submit = contactForm.querySelector('.contact-submit');
+    const submitText = submit.querySelector('.contact-submit-text');
+
+    const showStatus = (message, type) => {
+        status.textContent = message;
+        status.className = `contact-status is-${type}`;
+    };
+
+    contactForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        submit.disabled = true;
+        submitText.textContent = 'Sending...';
+        status.textContent = '';
+
+        try {
+            const response = await fetch(contactForm.action, {
+                method: 'POST',
+                body: new FormData(contactForm),
+                headers: { Accept: 'application/json' },
+            });
+            if (!response.ok) throw new Error(`Formspree returned ${response.status}`);
+            contactForm.reset();
+            showStatus('Thanks! We got your message and will get back to you soon.', 'success');
+        } catch (error) {
+            showStatus('Something went wrong. Please call or text us at 916-767-1869.', 'error');
+        } finally {
+            submit.disabled = false;
+            submitText.textContent = 'Send message';
+        }
+    });
+}
+
+
 // ----- Fade sections in as they scroll into view -----
 
 const revealGroups = [
-    '.section2Head, .section3Heading, .section4Title, .section5Header, .section7title, .suTitle',
+    '.section2Head, .section3Heading, .section4Title, .section5Header',
     '.rentalText, .section5Para, .section6Para, .rentalImage, .avadiv, .rentNowButton, .mySwiper',
     '.slideshowSlideWeb',
     '.ba-item',
     '.areas-stat, .area-chip, .areas-cta',
     '.part1',
-    '.phoneNUmberConnect, .contactform',
+    '.contact-info, .contact-form',
 ];
 
 if (!reduceMotion && 'IntersectionObserver' in window) {
