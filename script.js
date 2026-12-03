@@ -116,31 +116,141 @@ new Swiper('.mySwiper', {
 
 // ----- Areas we service -----
 
+// lat/lng are approximate city centers. label: which side of the dot the name sits on.
+const HOME_BASE = 'Sacramento';
 const serviceAreas = [
-    'Grass Valley, CA',
-    'Plumas Lake, CA',
-    'Sacramento, CA',
-    'El Dorado, CA',
-    'Yuba City, CA',
-    'Roseville, CA',
-    'Elk Grove, CA',
-    'Rio Oso, CA',
-    'Rocklin, CA',
-    'Lincoln, CA',
-    'Wilton, CA',
-    'Folsom, CA',
-    'Davis, CA',
-    'Galt, CA',
+    { name: 'Sacramento', lat: 38.58, lng: -121.49, label: 'left' },
+    { name: 'Roseville', lat: 38.75, lng: -121.29, label: 'left' },
+    { name: 'Rocklin', lat: 38.79, lng: -121.24, label: 'right' },
+    { name: 'Lincoln', lat: 38.89, lng: -121.29, label: 'right' },
+    { name: 'Folsom', lat: 38.68, lng: -121.18, label: 'right' },
+    { name: 'El Dorado', lat: 38.68, lng: -120.85, label: 'above' },
+    { name: 'Elk Grove', lat: 38.41, lng: -121.37, label: 'left' },
+    { name: 'Wilton', lat: 38.41, lng: -121.27, label: 'right' },
+    { name: 'Galt', lat: 38.25, lng: -121.30, label: 'right' },
+    { name: 'Davis', lat: 38.54, lng: -121.74, label: 'below' },
+    { name: 'Rio Oso', lat: 38.96, lng: -121.54, label: 'right' },
+    { name: 'Plumas Lake', lat: 39.02, lng: -121.56, label: 'right' },
+    { name: 'Yuba City', lat: 39.14, lng: -121.62, label: 'right' },
+    { name: 'Grass Valley', lat: 39.22, lng: -121.06, label: 'right' },
 ];
 
-const areaList = document.querySelector('.listOf');
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const MAP = { north: 39.22, west: -121.74, pxPerDegree: 360, padX: 60, padY: 40 };
+const lngScale = Math.cos((38.7 * Math.PI) / 180);
+const MILES_PER_DEGREE_LAT = 69;
 
-serviceAreas.forEach((area) => {
-    const item = document.createElement('li');
-    item.className = 'listItems';
-    item.innerHTML = `<i class="fa-solid fa-map-pin" style="color: ${BRAND_GREEN};"></i>${area}`;
-    areaList.appendChild(item);
+const project = ({ lat, lng }) => ({
+    x: MAP.padX + (lng - MAP.west) * lngScale * MAP.pxPerDegree,
+    y: MAP.padY + (MAP.north - lat) * MAP.pxPerDegree,
 });
+
+function milesBetween(a, b) {
+    const dLat = (b.lat - a.lat) * MILES_PER_DEGREE_LAT;
+    const dLng = (b.lng - a.lng) * MILES_PER_DEGREE_LAT * lngScale;
+    return Math.round(Math.hypot(dLat, dLng));
+}
+
+function svgEl(tag, attrs = {}) {
+    const el = document.createElementNS(SVG_NS, tag);
+    Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+    return el;
+}
+
+const LABEL_OFFSETS = {
+    left: { dx: -10, dy: 4, anchor: 'end' },
+    right: { dx: 10, dy: 4, anchor: 'start' },
+    above: { dx: 0, dy: -12, anchor: 'middle' },
+    below: { dx: 0, dy: 20, anchor: 'middle' },
+};
+
+function buildAreas() {
+    const svg = document.querySelector('.areas-svg');
+    const list = document.querySelector('.areas-list');
+    const map = document.querySelector('.areas-map');
+    if (!svg || !list) return;
+
+    const home = serviceAreas.find((area) => area.name === HOME_BASE);
+    const center = project(home);
+    const rings = svg.appendChild(svgEl('g'));
+    const links = svg.appendChild(svgEl('g'));
+    const dots = svg.appendChild(svgEl('g'));
+    const pairs = new Map();
+
+    // Distance rings around home base
+    [15, 30, 45].forEach((miles) => {
+        const r = (miles / MILES_PER_DEGREE_LAT) * MAP.pxPerDegree;
+        rings.appendChild(svgEl('circle', { class: 'area-ring', cx: center.x, cy: center.y, r }));
+        if (miles < 45) {
+            const label = svgEl('text', { class: 'area-ring-label', x: center.x + r + 4, y: center.y + 14 });
+            label.textContent = `${miles} mi`;
+            rings.appendChild(label);
+        }
+    });
+
+    // Farthest cities pop in last
+    const ordered = [...serviceAreas].sort((a, b) => milesBetween(home, a) - milesBetween(home, b));
+
+    ordered.forEach((area, index) => {
+        const point = project(area);
+        const isHome = area === home;
+        const miles = milesBetween(home, area);
+        const delay = `${index * 70}ms`;
+
+        let link = null;
+        if (!isHome) {
+            link = svgEl('line', { class: 'area-link', x1: center.x, y1: center.y, x2: point.x, y2: point.y });
+            link.style.setProperty('--delay', delay);
+            links.appendChild(link);
+        }
+
+        const dot = svgEl('g', { class: `area-dot${isHome ? ' is-home' : ''}` });
+        dot.style.setProperty('--delay', delay);
+        if (isHome) dot.appendChild(svgEl('circle', { class: 'area-pulse', cx: point.x, cy: point.y, r: 7 }));
+        dot.appendChild(svgEl('circle', { cx: point.x, cy: point.y, r: isHome ? 7 : 5 }));
+        const offset = LABEL_OFFSETS[area.label];
+        const label = svgEl('text', { x: point.x + offset.dx, y: point.y + offset.dy, 'text-anchor': offset.anchor });
+        label.textContent = area.name;
+        dot.appendChild(label);
+        dots.appendChild(dot);
+
+        const chip = document.createElement('li');
+        chip.className = `area-chip${isHome ? ' is-home' : ''}`;
+        chip.tabIndex = 0;
+        chip.innerHTML = `<i class="fa-solid fa-location-dot"></i>${area.name}` +
+            `<span class="area-chip-miles">${isHome ? 'Home base' : `${miles} mi`}</span>`;
+        list.appendChild(chip);
+
+        pairs.set(area.name, { chip, dot, link });
+    });
+
+    // Hovering or focusing a city lights it up on both the map and the list
+    pairs.forEach(({ chip, dot, link }) => {
+        const setActive = (on) => [chip, dot, link].forEach((el) => el?.classList.toggle('is-active', on));
+        [chip, dot].forEach((el) => {
+            el.addEventListener('mouseenter', () => setActive(true));
+            el.addEventListener('mouseleave', () => setActive(false));
+        });
+        chip.addEventListener('focus', () => setActive(true));
+        chip.addEventListener('blur', () => setActive(false));
+        dot.addEventListener('click', () => chip.focus());
+    });
+
+    const count = document.querySelector('[data-area-count]');
+    if (count) count.textContent = serviceAreas.length;
+
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+        map.classList.add('is-waiting');
+        const mapObserver = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            mapObserver.disconnect();
+            map.classList.replace('is-waiting', 'is-live');
+        }, { threshold: 0.4 });
+        mapObserver.observe(map);
+    }
+}
+
+buildAreas();
 
 
 // ----- Before / after sliders -----
@@ -260,7 +370,7 @@ const revealGroups = [
     '.rentalText, .section5Para, .section6Para, .rentalImage, .avadiv, .rentNowButton, .mySwiper',
     '.slideshowSlideWeb',
     '.ba-item',
-    '.listItems',
+    '.areas-stat, .area-chip, .areas-cta',
     '.part1',
     '.phoneNUmberConnect, .contactform',
 ];
