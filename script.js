@@ -56,6 +56,13 @@ document.addEventListener('keydown', (event) => {
 });
 
 
+// ----- Footer year (always the current year) -----
+
+document.querySelectorAll('[data-current-year]').forEach((el) => {
+    el.textContent = new Date().getFullYear();
+});
+
+
 // ----- Header phone wobble (3s on, 10s off) -----
 
 const phoneIcon = document.querySelector('.phone-icon');
