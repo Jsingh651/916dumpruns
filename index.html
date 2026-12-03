@@ -18,40 +18,38 @@
 
 <body>
 
-    <!-- PHONEVERSION -->
-
     <!-- HEADER 1 PHONE -->
-    <header class="header" id="#home">
+    <header class="header" id="home">
         <div class="leftSideHeader">
-            <li onclick="openMenu()" class="size440 bars btn__menu"><i class="fa-solid fa-xl fa-bars"
+            <li class="size440 bars btn__menu" data-menu-open aria-label="Open menu"><i class="fa-solid fa-xl fa-bars"
                     style="color: #ffffff;"></i></li>
         </div>
         <div class="midHeader">
-            <img class="headerlogo" src="./asstes/images/justinLogo.PNG" alt="">
+            <img class="headerlogo" src="./asstes/images/justinLogo.PNG" alt="916 Dump Runs logo">
         </div>
         <div class="rightSideHeader">
-            <li class="size440 phone" onclick="callPhoneNumber()" href="tel:9167671869"><i
+            <li class="size440 phone" data-call aria-label="Call 916-767-1869"><i
                     class="fa-solid fa-xl fa-phone  phone-icon" style="color: #ffffff;"></i></li>
-                    <li class="webVersionLi awesome-link nav_link" onclick="goToServicesOffered()">Services</li>
-                    <li class="webVersionLi awesome-link nav_link" onclick="goToLocations()">Areas</li>
-                    <li class="webVersionLi awesome-link nav_link" onclick="goToRental()">Rentals</li>
-            <button class="webVersionBu nav_link" onclick="callPhoneNumber()">Contact Us</button>
+                    <li class="webVersionLi awesome-link nav_link" data-scroll-to="#servicesOffered">Services</li>
+                    <li class="webVersionLi awesome-link nav_link" data-scroll-to="#locations">Areas</li>
+                    <li class="webVersionLi awesome-link nav_link" data-scroll-to="#rental">Rentals</li>
+            <button class="webVersionBu nav_link" data-call>Contact Us</button>
         </div>
         <div class="menu__backdrop">
-            <button class="btn__menu btn__menu--close" onclick="closeMenu()">
+            <button class="btn__menu btn__menu--close" data-menu-close aria-label="Close menu">
                 <i class="fa-solid fa-xl fa-times"></i>
             </button>
 
             <ul class="menu__links">
-                <li class="menu__list"><a href="#home" class="menu__link" onclick="closeMenu()">Home</a></li>
-                <li class="menu__list"><a href="#servicesOffered" class="menu__link" onclick="closeMenu()">Services We
+                <li class="menu__list"><a href="#home" class="menu__link">Home</a></li>
+                <li class="menu__list"><a href="#servicesOffered" class="menu__link">Services We
                         Offer</a></li>
-                <li class="menu__list"><a href="#rental" class="menu__link" onclick="closeMenu()">Dumpster Rental</a>
+                <li class="menu__list"><a href="#rental" class="menu__link">Dumpster Rental</a>
                 </li>
-                <li class="menu__list"><a href="#pastJobs" class="menu__link" onclick="closeMenu()">Our Past Jobs</a>
+                <li class="menu__list"><a href="#pastJobs" class="menu__link">Our Past Jobs</a>
                 </li>
-                <li class="menu__list"><a href="#locations" class="menu__link" onclick="closeMenu()">Locations</a></li>
-                <li class="menu__list "><a href="#contact" class="menu__link-primary" onclick="closeMenu()">Contact
+                <li class="menu__list"><a href="#locations" class="menu__link">Locations</a></li>
+                <li class="menu__list "><a href="#contact" class="menu__link-primary">Contact
                         Us</a>
                 </li>
             </ul>
@@ -63,7 +61,7 @@
         <h1 class="heroTitle span ">Best Junk Removal In The Valley! </h1>
         <p class="heroPara">Whether you're cleaning up, relocating, or creating space for new finds you can count on us
             to haul away anything from your <span id="my_box"></span>.</p>
-        <button class="actionButton" onclick="callPhoneNumber()">Get Rid Of My Junk</button>
+        <button class="actionButton" data-call>Get Rid Of My Junk</button>
     </section>
 
     <!-- SECTION 2 PHONE -->
@@ -73,7 +71,7 @@
             <div class="swiper-wrapper">
                 <div class="slideshowSlide swiper-slide">
                     <h3 class="serviceOfferTitle">Junk Removal</h3>
-                    <img class="slideshowImage" src="./asstes/images/junkremovalService.jpeg" alt="">
+                    <img class="slideshowImage" src="./asstes/images/junkremovalService.jpeg" alt="Junk Removal">
                     <p class="slideShowPara">We specialize in efficient junk removal services. Whether it's household
                         clutter, old furniture, or construction debris, no job is too big for us. We will leave your
                         space clean and clutter-free.</p>
@@ -81,14 +79,14 @@
 
                 <div class="slideshowSlide swiper-slide">
                     <h3 class="serviceOfferTitle">Furniture Removal</h3>
-                    <img class="slideshowImage" src="./asstes/images/furniture.jpeg" alt="">
+                    <img class="slideshowImage" src="./asstes/images/furniture.jpeg" alt="Furniture Removal">
                     <p class="slideShowPara">Let us take care of your old and unwanted furniture. We will safely remove
                         and dispose of your furniture, giving you peace of mind and a clutter-free space.</p>
                 </div>
 
                 <div class="slideshowSlide swiper-slide">
                     <h3 class="serviceOfferTitle">Garbage Removal</h3>
-                    <img class="slideshowImage" src="./asstes/images/before2 copy.jpg" alt="">
+                    <img class="slideshowImage" src="./asstes/images/before2 copy.jpg" alt="Garbage Removal">
                     <p class="slideShowPara">We provide efficient and responsible garbage removal services for
                         residential and commercial properties. Our team will ensure that your garbage is disposed of
                         properly, leaving your property clean and tidy.</p>
@@ -96,7 +94,7 @@
 
                 <div class="slideshowSlide swiper-slide">
                     <h3 class="serviceOfferTitle">Appliance Removal</h3>
-                    <img class="slideshowImage" src="./asstes/images/applianceremoval.jpeg" alt="">
+                    <img class="slideshowImage" src="./asstes/images/applianceremoval.jpeg" alt="Appliance Removal">
                     <p class="slideShowPara">Upgrade your appliances without the hassle of disposing of the old ones.
                         Our appliance removal service will safely and responsibly remove your old appliances, making
                         room for the new ones.</p>
@@ -104,7 +102,7 @@
 
                 <div class="slideshowSlide swiper-slide">
                     <h3 class="serviceOfferTitle">Debris Removal</h3>
-                    <img class="slideshowImage" src="./asstes/images/debrieeRemoval.jpeg" alt="">
+                    <img class="slideshowImage" src="./asstes/images/debrieeRemoval.jpeg" alt="Debris Removal">
                     <p class="slideShowPara">Construction debris cluttering your space? Let us take care of it! Our
                         debris removal service will efficiently clear your site of all debris, allowing your project to
                         move forward smoothly.</p>
@@ -112,7 +110,7 @@
 
                 <div class="slideshowSlide swiper-slide">
                     <h3 class="serviceOfferTitle">Yard Waste Removal</h3>
-                    <img class="slideshowImage" src="./asstes/images/yardwaste.jpeg" alt="">
+                    <img class="slideshowImage" src="./asstes/images/yardwaste.jpeg" alt="Yard Waste Removal">
                     <p class="slideShowPara">Keep your yard clean and beautiful with our yard waste removal service.
                         From branches and leaves to grass clippings and shrub trimmings, we'll take care of all your
                         yard waste, leaving your outdoor space pristine.</p>
@@ -120,7 +118,7 @@
 
                 <div class="slideshowSlide swiper-slide">
                     <h3 class="serviceOfferTitle">Dirt Removal</h3>
-                    <img class="slideshowImage" src="./asstes/images/dirtRemoval.jpeg" alt="">
+                    <img class="slideshowImage" src="./asstes/images/dirtRemoval.jpeg" alt="Dirt Removal">
                     <p class="slideShowPara">Need to clear out excess dirt from your property? Our dirt removal service
                         has you covered. Whether it's from landscaping projects or construction sites, we'll efficiently
                         remove and dispose of the dirt.</p>
@@ -129,34 +127,33 @@
             <div class="swiper-pagination"></div>
         </div>
 
-
         <!-- WEB -->
 
         <div class="services-cards">
             <div class="slideshowSlideWeb">
                 <h3 class="serviceOfferTitle">Junk Removal</h3>
-                <img class="slideshowImageWeb" src="./asstes/images/junkremovalService.jpeg" alt="">
+                <img class="slideshowImageWeb" src="./asstes/images/junkremovalService.jpeg" alt="Junk Removal">
                 <p class="slideShowParaWeb">We specialize in efficient junk removal services. Whether it's household
                     clutter, old furniture, or construction debris, no job is too big for us.</p>
             </div>
 
             <div class="slideshowSlideWeb">
                 <h3 class="serviceOfferTitle">Furniture Removal</h3>
-                <img class="slideshowImageWeb" src="./asstes/images/furniture.jpeg" alt="">
+                <img class="slideshowImageWeb" src="./asstes/images/furniture.jpeg" alt="Furniture Removal">
                 <p class="slideShowParaWeb">Let us take care of your old and unwanted furniture. We will safely remove
                     and dispose of your furniture, giving you a clutter-free space.</p>
             </div>
 
             <div class="slideshowSlideWeb">
                 <h3 class="serviceOfferTitle">Garbage Removal</h3>
-                <img class="slideshowImageWeb" src="./asstes/images/before2 copy.jpg" alt="">
+                <img class="slideshowImageWeb" src="./asstes/images/before2 copy.jpg" alt="Garbage Removal">
                 <p class="slideShowParaWeb">We provide efficient and responsible garbage removal services for
                     residential and commercial properties leaving your property clean and tidy.</p>
             </div>
 
             <div class="slideshowSlideWeb">
                 <h3 class="serviceOfferTitle">Appliance Removal</h3>
-                <img class="slideshowImageWeb" src="./asstes/images/applianceremoval.jpeg" alt="">
+                <img class="slideshowImageWeb" src="./asstes/images/applianceremoval.jpeg" alt="Appliance Removal">
                 <p class="slideShowParaWeb">Upgrade your appliances without the hassle of disposing of the old ones.
                     Our appliance removal service will remove your old appliances, making
                     room for the new ones.</p>
@@ -164,7 +161,7 @@
 
             <div class="slideshowSlideWeb">
                 <h3 class="serviceOfferTitle">Debris Removal</h3>
-                <img class="slideshowImageWeb" src="./asstes/images/debrieeRemoval.jpeg" alt="">
+                <img class="slideshowImageWeb" src="./asstes/images/debrieeRemoval.jpeg" alt="Debris Removal">
                 <p class="slideShowParaWeb">Construction debris cluttering your space? Let us take care of it! Our
                     debris removal service will clear your site of all debris, allowing your project to
                     move forward smoothly.</p>
@@ -172,7 +169,7 @@
 
             <div class="slideshowSlideWeb">
                 <h3 class="serviceOfferTitle">Yard Waste Removal</h3>
-                <img class="slideshowImageWeb" src="./asstes/images/yardwaste.jpeg" alt="">
+                <img class="slideshowImageWeb" src="./asstes/images/yardwaste.jpeg" alt="Yard Waste Removal">
                 <p class="slideShowParaWeb">Keep your yard clean and beautiful with our yard waste removal service.
                     From branches and leaves to grass clippings and shrub trimmings, we'll take care of all your
                     yard waste.</p>
@@ -180,13 +177,12 @@
 
             <div class="slideshowSlideWeb">
                 <h3 class="serviceOfferTitle">Dirt Removal</h3>
-                <img class="slideshowImageWeb" src="./asstes/images/dirtRemoval.jpeg" alt="">
+                <img class="slideshowImageWeb" src="./asstes/images/dirtRemoval.jpeg" alt="Dirt Removal">
                 <p class="slideShowParaWeb">Need to clear out excess dirt from your property? Whether it's from
                     landscaping projects or construction sites, we'll efficiently
                     remove and dispose of the dirt.</p>
             </div>
         </div>
-
 
     </section>
 
@@ -194,10 +190,10 @@
         <h1 class="section3Heading">Affordable Dumpster Rentals</h1>
         <p class="rentalText">Rent a dumpster for hassle-free cleanup. Load it up, and we'll handle the disposal.
             Perfect for home renovations, decluttering, and construction projects.</p>
-        <img src="./asstes/images/RenderedImage.jpg" alt="" class="rentalImage">
+        <img src="./asstes/images/RenderedImage.jpg" alt="Dumpster rental trailer" class="rentalImage">
         <div class="avadiv">
             <div class="part_one">
-                <h2 class="avalibilty">Avalible Today</h2>
+                <h2 class="avalibilty">Available Today</h2>
                 <h3 class="check"><i class="fa-solid fa-check" style="color: #67BD43;"></i> <span class="space">24
                     </span>hour
                     drop off</h3>
@@ -206,7 +202,7 @@
             <h2 class="pricingText">$250 <span class="beforePrice">$349</span></h2>
         </div>
 
-        <button class="rentNowButton" onclick="callPhoneNumber()">Rent Now</button>
+        <button class="rentNowButton" data-call>Rent Now</button>
     </section>
 
     <!-- SECTION 4 PHONE -->
@@ -214,66 +210,94 @@
     <section class="section4" id="pastJobs">
         <h1 class="section4Title">Our Past Jobs</h1>
         <div class="allcont4">
-
-
-            <main>
-                <div class="container1">
-                    <div class="image-container1">
-                        <img class="image-before1 slider-image1" src="./asstes/images/before2.jpg" alt="color photo" />
-                        <img class="image-after1 slider-image1" src="./asstes/images/after2.jpg"
-                            alt="black and white" />
-                    </div>
-                    <input type="range" min="0" max="100" value="50" aria-label="Percentage of before photo shown"
-                        class="slider1" />
-                    <div class="slider-line1" aria-hidden="true"></div>
-                    <div class="slider-button1" aria-hidden="true">
-                    </div>
-                </div>
-            </main>
-            <main>
-                <div class="container2">
-                    <div class="image-container2">
-                        <img class="image-before2 slider-image2" src="./asstes/images/before3.jpg" alt="color photo" />
-                        <img class="image-after2 slider-image2" src="./asstes/images/after3.jpg"
-                            alt="black and white" />
-                    </div>
-                    <input type="range" min="0" max="100" value="50" aria-label="Percentage of before photo shown"
-                        class="slider2" />
-                    <div class="slider-line2" aria-hidden="true"></div>
-                    <div class="slider-button2" aria-hidden="true">
+            <div class="ba-item">
+                <div class="ba-slider">
+                    <img class="ba-after" src="./asstes/images/after2.jpg" alt="Job 1 after cleanup" loading="lazy" draggable="false" />
+                    <img class="ba-before" src="./asstes/images/before2.jpg" alt="Job 1 before cleanup" loading="lazy" draggable="false" />
+                    <span class="ba-label ba-label--before" aria-hidden="true">Before</span>
+                    <span class="ba-label ba-label--after" aria-hidden="true">After</span>
+                    <input class="ba-range" type="range" min="0" max="100" value="50"
+                        aria-label="Job 1: drag to compare before and after photos" />
+                    <div class="ba-line" aria-hidden="true">
+                        <span class="ba-handle">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor"
+                                stroke-width="16" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 256 256">
+                                <line x1="128" y1="40" x2="128" y2="216" />
+                                <line x1="96" y1="128" x2="16" y2="128" />
+                                <polyline points="48 160 16 128 48 96" />
+                                <line x1="160" y1="128" x2="240" y2="128" />
+                                <polyline points="208 96 240 128 208 160" />
+                            </svg>
+                        </span>
                     </div>
                 </div>
-            </main>
-            <main>
-                <div class="container">
-                    <div class="image-container">
-                        <img class="image-before slider-image" src="./asstes/images/before1.jpg" alt="color photo" />
-                        <img class="image-after slider-image" src="./asstes/images/after1.jpg" alt="black and white" />
-                    </div>
-                    <input type="range" min="0" max="100" value="50" aria-label="Percentage of before photo shown"
-                        class="slider" />
-                    <div class="slider-line" aria-hidden="true"></div>
-                    <div class="slider-button" aria-hidden="true">
-                        
-                    </div>
-                </div>
-            </main>
-
-            <main class="webServermain">
-                <div class="container3">
-                    <div class="image-container3">
-                        <img class="image-before3 slider-image3" src="./asstes/images/before4.jpg" alt="color photo" />
-                        <img class="image-after3 slider-image3" src="./asstes/images/after4.jpg"
-                            alt="black and white" />
-                    </div>
-                    <input type="range" min="0" max="100" value="50" aria-label="Percentage of before photo shown"
-                        class="slider3" />
-                    <div class="slider-line3" aria-hidden="true"></div>
-                    <div class="slider-button3" aria-hidden="true">
-                        
+            </div>
+            <div class="ba-item">
+                <div class="ba-slider">
+                    <img class="ba-after" src="./asstes/images/after3.jpg" alt="Job 2 after cleanup" loading="lazy" draggable="false" />
+                    <img class="ba-before" src="./asstes/images/before3.jpg" alt="Job 2 before cleanup" loading="lazy" draggable="false" />
+                    <span class="ba-label ba-label--before" aria-hidden="true">Before</span>
+                    <span class="ba-label ba-label--after" aria-hidden="true">After</span>
+                    <input class="ba-range" type="range" min="0" max="100" value="50"
+                        aria-label="Job 2: drag to compare before and after photos" />
+                    <div class="ba-line" aria-hidden="true">
+                        <span class="ba-handle">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor"
+                                stroke-width="16" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 256 256">
+                                <line x1="128" y1="40" x2="128" y2="216" />
+                                <line x1="96" y1="128" x2="16" y2="128" />
+                                <polyline points="48 160 16 128 48 96" />
+                                <line x1="160" y1="128" x2="240" y2="128" />
+                                <polyline points="208 96 240 128 208 160" />
+                            </svg>
+                        </span>
                     </div>
                 </div>
-            </main>
+            </div>
+            <div class="ba-item">
+                <div class="ba-slider">
+                    <img class="ba-after" src="./asstes/images/after1.jpg" alt="Job 3 after cleanup" loading="lazy" draggable="false" />
+                    <img class="ba-before" src="./asstes/images/before1.jpg" alt="Job 3 before cleanup" loading="lazy" draggable="false" />
+                    <span class="ba-label ba-label--before" aria-hidden="true">Before</span>
+                    <span class="ba-label ba-label--after" aria-hidden="true">After</span>
+                    <input class="ba-range" type="range" min="0" max="100" value="50"
+                        aria-label="Job 3: drag to compare before and after photos" />
+                    <div class="ba-line" aria-hidden="true">
+                        <span class="ba-handle">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor"
+                                stroke-width="16" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 256 256">
+                                <line x1="128" y1="40" x2="128" y2="216" />
+                                <line x1="96" y1="128" x2="16" y2="128" />
+                                <polyline points="48 160 16 128 48 96" />
+                                <line x1="160" y1="128" x2="240" y2="128" />
+                                <polyline points="208 96 240 128 208 160" />
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="ba-item webServermain">
+                <div class="ba-slider">
+                    <img class="ba-after" src="./asstes/images/after4.jpg" alt="Job 4 after cleanup" loading="lazy" draggable="false" />
+                    <img class="ba-before" src="./asstes/images/before4.jpg" alt="Job 4 before cleanup" loading="lazy" draggable="false" />
+                    <span class="ba-label ba-label--before" aria-hidden="true">Before</span>
+                    <span class="ba-label ba-label--after" aria-hidden="true">After</span>
+                    <input class="ba-range" type="range" min="0" max="100" value="50"
+                        aria-label="Job 4: drag to compare before and after photos" />
+                    <div class="ba-line" aria-hidden="true">
+                        <span class="ba-handle">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor"
+                                stroke-width="16" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 256 256">
+                                <line x1="128" y1="40" x2="128" y2="216" />
+                                <line x1="96" y1="128" x2="16" y2="128" />
+                                <polyline points="48 160 16 128 48 96" />
+                                <line x1="160" y1="128" x2="240" y2="128" />
+                                <polyline points="208 96 240 128 208 160" />
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -316,7 +340,6 @@
     <section class="section7" id="contact">
         <div class="insidesection7">
 
-
             <h3 class="suTitle">Feel Free To Connect With Us</h3>
             <h1 class="section7title">Get In Touch</h1>
             <div class="phoneNUmberConnect">
@@ -340,7 +363,7 @@
 
             <form class="contactform" action="https://formspree.io/f/xrgnjvql" method="POST">
                 <input type="email" name="email" placeholder="Email">
-                <input type="number" name="phoneNumber" placeholder="Phone Number">
+                <input type="tel" name="phoneNumber" placeholder="Phone Number">
                 <label class="messaegLabel">Your message:</label>
                 <input class="textarea" name="message"></input>
                 <button class="contactButtonForm" type="submit">Send</button>
@@ -350,37 +373,27 @@
 
     <footer class="footer">
 
-
         <h3 class="footerText">You Call We Haul.</h3>
 
         <div class="socialmedias">
-            <img src="./asstes/images/faceBookLogo.png" onclick="redirectToFB()" alt="" class="footer-logo insta">
-            <img src="./asstes/images/instaPng.png" onclick="redirectToInstagram()" alt="" class="footer-logo">
-            <img src="./asstes/images/icons8-tiktok-50.png" onclick="redirectToTikTok()" alt="" class="footer-logo">
-
-            <!-- <i class="footer-logo fa-brands fa-instagram" style="color: #000000;" onclick="redirectToInstagram()"></i> -->
-            <!-- <i class="footer-logo fa-brands fa-tiktok" style="color: #000000;" onclick="redirectToTikTok()"></i> -->
+            <a href="https://www.facebook.com/p/916Dumpruns-61558061439891/" target="_blank" rel="noopener"><img src="./asstes/images/faceBookLogo.png" alt="Facebook" class="footer-logo insta"></a>
+            <a href="https://www.instagram.com/916.dumpruns" target="_blank" rel="noopener"><img src="./asstes/images/instaPng.png" alt="Instagram" class="footer-logo"></a>
+            <a href="https://www.tiktok.com/@916dumpruns" target="_blank" rel="noopener"><img src="./asstes/images/icons8-tiktok-50.png" alt="TikTok" class="footer-logo"></a>
 
         </div>
 
         <div class="containerFooter">
             <h2 class="footerLink">Links</h2>
         </div>
-        <li class="linkfooter " onclick="goToServicesOffered()"> Services</li>
-        <li class="linkfooter "onclick="goToLocations()">Locations</li>
-        <li class="linkfooter" onclick = "goToRental()">Rentals</li>
-        <li class="linkfooter " onclick=" goToContact()">Contact Us</li>
+        <li class="linkfooter" data-scroll-to="#servicesOffered">Services</li>
+        <li class="linkfooter" data-scroll-to="#locations">Locations</li>
+        <li class="linkfooter" data-scroll-to="#rental">Rentals</li>
+        <li class="linkfooter" data-scroll-to="#contact">Contact Us</li>
 
         <div class="copywright">
             <h3 class="copywrightText">© 2024 916DumpRuns.com</h3>
         </div>
     </footer>
-    
-
-    <!-- WEBVERSION -->
-
-
-
 
     <script src="https://kit.fontawesome.com/e53bf076c4.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>

@@ -1,261 +1,219 @@
-// Contact phone number
+const PHONE_NUMBER = '9167671869';
+const BRAND_GREEN = '#67BD43';
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+
+// ----- Calls and in-page navigation -----
+
 function callPhoneNumber() {
-    window.location.href = 'tel:9167671869';
+    window.location.href = `tel:${PHONE_NUMBER}`;
 }
 
-// Header Phone Wobble
+function scrollToSection(selector) {
+    const target = document.querySelector(selector);
+    if (!target) return;
+    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(null, '', selector);
+}
+
+document.addEventListener('click', (event) => {
+    if (event.target.closest('[data-call]')) {
+        callPhoneNumber();
+        return;
+    }
+
+    const scrollTrigger = event.target.closest('[data-scroll-to]');
+    if (scrollTrigger) {
+        scrollToSection(scrollTrigger.dataset.scrollTo);
+        return;
+    }
+
+    const anchor = event.target.closest('a[href^="#"]');
+    if (anchor && anchor.getAttribute('href').length > 1) {
+        event.preventDefault();
+        closeMenu();
+        scrollToSection(anchor.getAttribute('href'));
+    }
+});
+
+
+// ----- Mobile menu -----
+
+function openMenu() {
+    document.body.classList.add('menu--open');
+}
+
+function closeMenu() {
+    document.body.classList.remove('menu--open');
+}
+
+document.querySelector('[data-menu-open]')?.addEventListener('click', openMenu);
+document.querySelector('[data-menu-close]')?.addEventListener('click', closeMenu);
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu();
+});
+
+
+// ----- Header phone wobble (3s on, 10s off) -----
+
+const phoneIcon = document.querySelector('.phone-icon');
+
 function startWobble() {
-    document.querySelector('.phone-icon').style.animationPlayState = 'running';
-    setTimeout(function () {
-        document.querySelector('.phone-icon').style.animationPlayState = 'paused';
+    if (!phoneIcon || reduceMotion) return;
+    phoneIcon.style.animationPlayState = 'running';
+    setTimeout(() => {
+        phoneIcon.style.animationPlayState = 'paused';
         setTimeout(startWobble, 10000);
     }, 3000);
 }
 
 startWobble();
 
-// Alternating Text in Section One
-var nIntervId;
-var list = ["HOME", "GARAGE", "YARD", "BUSINESS"];
 
-var counter = 0;
-var oElem = document.getElementById('my_box');
-changeText();
-nIntervId = setInterval(changeText, 1000);
+// ----- Hero rotating word -----
 
-function changeText() {
-    oElem.innerHTML = list[counter];
-    counter++;
+const rotatingWords = ['HOME', 'GARAGE', 'YARD', 'BUSINESS'];
+const rotatingWord = document.getElementById('my_box');
 
-    if (counter >= list.length) {
-        counter = 0;
-    }
+if (rotatingWord) {
+    let wordIndex = 0;
+    rotatingWord.textContent = rotatingWords[wordIndex];
+
+    setInterval(() => {
+        wordIndex = (wordIndex + 1) % rotatingWords.length;
+        rotatingWord.textContent = rotatingWords[wordIndex];
+    }, 1000);
 }
 
 
+// ----- Services slideshow (phone layout) -----
 
-// Slideshow
-
-var swiper = new Swiper(".mySwiper", {
+new Swiper('.mySwiper', {
     slidesPerView: 1,
     spaceBetween: 30,
     loop: true,
+    speed: 500,
+    grabCursor: true,
     pagination: {
-        el: ".swiper-pagination",
+        el: '.swiper-pagination',
         clickable: true,
-        renderBullet: function (index, className) {
-            return '<span class="' + className + '" style="background-color: #67BD43;"></span>';
-        },
+        renderBullet: (index, className) =>
+            `<span class="${className}" style="background-color: ${BRAND_GREEN};"></span>`,
     },
 });
 
 
-// Before and after Slide picker
-const container = document.querySelector('.container');
-document.querySelector('.slider').addEventListener('input', (e) => {
-    container.style.setProperty('--position', `${e.target.value}%`);
-})
+// ----- Areas we service -----
 
-const container1 = document.querySelector('.container1');
-document.querySelector('.slider1').addEventListener('input', (e) => {
-    container1.style.setProperty('--position', `${e.target.value}%`);
-})
-
-const container2 = document.querySelector('.container2');
-document.querySelector('.slider2').addEventListener('input', (e) => {
-    container2.style.setProperty('--position', `${e.target.value}%`);
-})
-
-const container3 = document.querySelector('.container3');
-document.querySelector('.slider3').addEventListener('input', (e) => {
-    container3.style.setProperty('--position', `${e.target.value}%`);
-})
-
-
-// Hamburger Menu Open/Close
-
-function openMenu() {
-    document.body.classList += " menu--open"
-}
-
-function closeMenu() {
-    document.body.classList.remove('menu--open')
-}
-
-
-
-// Redirect Link for the Footer
-
-function redirectToInstagram() {
-    window.location.href = "https://www.instagram.com/916.dumpruns";
-}
-
-function redirectToTikTok() {
-    window.location.href = "https://www.tiktok.com/@916dumpruns";
-}
-
-function redirectToFB() {
-    window.location.href = "https://www.facebook.com/p/916Dumpruns-61558061439891/";
-}
-
-function goToHome() {
-    window.location.href = "#home";
-}
-
-function goToServicesOffered() {
-    window.location.href = "#servicesOffered";
-}
-
-function goToRental() {
-    window.location.href = "#rental";
-}
-
-function goToPastJobs() {
-    window.location.href = "#pastJobs";
-}
-
-function goToLocations() {
-    window.location.href = "#locations";
-}
-
-function goToContact() {
-    window.location.href = "#contact";
-}
-
-
-
-// Locations Of Service
-
-var locations = [
-    "Grass Valley, CA",
-    "Plumas Lake, CA",
-    "Sacramento, CA",
-    "El Dorado, CA",
-    "Yuba City, CA",
-    "Roseville, CA",
-    "Elk Grove, CA",
-    "Rio Oso, CA",
-    "Rocklin, CA",
-    "Lincoln, CA",
-    "Wilton, CA",
-    "Folsom, CA",
-    "Davis, CA",
-    "Galt, CA",
+const serviceAreas = [
+    'Grass Valley, CA',
+    'Plumas Lake, CA',
+    'Sacramento, CA',
+    'El Dorado, CA',
+    'Yuba City, CA',
+    'Roseville, CA',
+    'Elk Grove, CA',
+    'Rio Oso, CA',
+    'Rocklin, CA',
+    'Lincoln, CA',
+    'Wilton, CA',
+    'Folsom, CA',
+    'Davis, CA',
+    'Galt, CA',
 ];
 
+const areaList = document.querySelector('.listOf');
 
-var ul = document.querySelector('.listOf');
-
-
-locations.forEach(function (location) {
-    var li = document.createElement('li');
-    li.classList.add('listItems');
-    li.innerHTML = '<i class="fa-solid fa-map-pin" style="color: #67BD43;"></i>' + location;
-    ul.appendChild(li);
+serviceAreas.forEach((area) => {
+    const item = document.createElement('li');
+    item.className = 'listItems';
+    item.innerHTML = `<i class="fa-solid fa-map-pin" style="color: ${BRAND_GREEN};"></i>${area}`;
+    areaList.appendChild(item);
 });
 
 
-// Smooth Scroll
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
+// ----- Before / after sliders -----
+// Drag (mouse or finger), tap/click to jump, or tab in and use the arrow keys.
 
-        const target = document.querySelector(this.getAttribute('href'));
+function initBeforeAfter(slider) {
+    const range = slider.querySelector('.ba-range');
+    let position = Number(range.value);
+    let frame = null;
+    let pointerId = null;
+    let moved = false;
 
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth'
-            });
+    function setPosition(value) {
+        position = clamp(value, 0, 100);
+        slider.style.setProperty('--position', `${position}%`);
+        range.value = position;
+        range.setAttribute('aria-valuetext', `${Math.round(position)}% before photo`);
+        slider.classList.toggle('hide-before-label', position < 22);
+        slider.classList.toggle('hide-after-label', position > 78);
+    }
+
+    function animateTo(target, duration = 350) {
+        cancelAnimationFrame(frame);
+        if (reduceMotion) {
+            setPosition(target);
+            return Promise.resolve();
         }
+        const start = position;
+        const startTime = performance.now();
+        return new Promise((resolve) => {
+            const step = (now) => {
+                const t = Math.min((now - startTime) / duration, 1);
+                setPosition(start + (target - start) * easeInOut(t));
+                if (t < 1) frame = requestAnimationFrame(step);
+                else resolve();
+            };
+            frame = requestAnimationFrame(step);
+        });
+    }
+
+    function positionFromEvent(event) {
+        const rect = slider.getBoundingClientRect();
+        return ((event.clientX - rect.left) / rect.width) * 100;
+    }
+
+    slider.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return;
+        pointerId = event.pointerId;
+        moved = false;
+        slider.setPointerCapture(pointerId);
+        slider.classList.add('is-dragging');
+        range.focus({ preventScroll: true });
+        // Mouse/pen: jump to the click. Touch: wait to see if it's a drag or a page scroll.
+        if (event.pointerType !== 'touch') animateTo(positionFromEvent(event), 250);
     });
-});
 
-
-// Function to create and inject SVG into the parent elements
-
-
-function injectSVG(parentClassName) {
-    // Create the SVG element
-    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("class", "custom-svg");
-    svg.setAttribute("width", "30");
-    svg.setAttribute("height", "30");
-    svg.setAttribute("viewBox", "0 0 256 256");
-
-    // Create SVG content (rect, lines, polyline)
-    var rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-    rect.setAttribute("width", "256");
-    rect.setAttribute("height", "256");
-    rect.setAttribute("fill", "none");
-
-    var line1 = document.createElementNS("http://www.w3.org/2000/svg", "line");
-    line1.setAttribute("x1", "128");
-    line1.setAttribute("y1", "40");
-    line1.setAttribute("x2", "128");
-    line1.setAttribute("y2", "216");
-    line1.setAttribute("fill", "none");
-    line1.setAttribute("stroke", "currentColor");
-    line1.setAttribute("stroke-linecap", "round");
-    line1.setAttribute("stroke-linejoin", "round");
-    line1.setAttribute("stroke-width", "16");
-
-    var line2 = document.createElementNS("http://www.w3.org/2000/svg", "line");
-    line2.setAttribute("x1", "96");
-    line2.setAttribute("y1", "128");
-    line2.setAttribute("x2", "16");
-    line2.setAttribute("y2", "128");
-    line2.setAttribute("fill", "none");
-    line2.setAttribute("stroke", "currentColor");
-    line2.setAttribute("stroke-linecap", "round");
-    line2.setAttribute("stroke-linejoin", "round");
-    line2.setAttribute("stroke-width", "16");
-
-    var polyline = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
-    polyline.setAttribute("points", "48 160 16 128 48 96");
-    polyline.setAttribute("fill", "none");
-    polyline.setAttribute("stroke", "currentColor");
-    polyline.setAttribute("stroke-linecap", "round");
-    polyline.setAttribute("stroke-linejoin", "round");
-    polyline.setAttribute("stroke-width", "16");
-
-    var line3 = document.createElementNS("http://www.w3.org/2000/svg", "line");
-    line3.setAttribute("x1", "160");
-    line3.setAttribute("y1", "128");
-    line3.setAttribute("x2", "240");
-    line3.setAttribute("y2", "128");
-    line3.setAttribute("fill", "none");
-    line3.setAttribute("stroke", "currentColor");
-    line3.setAttribute("stroke-linecap", "round");
-    line3.setAttribute("stroke-linejoin", "round");
-    line3.setAttribute("stroke-width", "16");
-
-    var polyline2 = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
-    polyline2.setAttribute("points", "208 96 240 128 208 160");
-    polyline2.setAttribute("fill", "none");
-    polyline2.setAttribute("stroke", "currentColor");
-    polyline2.setAttribute("stroke-linecap", "round");
-    polyline2.setAttribute("stroke-linejoin", "round");
-    polyline2.setAttribute("stroke-width", "16");
-
-    // Append SVG content to the SVG element
-    svg.appendChild(rect);
-    svg.appendChild(line1);
-    svg.appendChild(line2);
-    svg.appendChild(polyline);
-    svg.appendChild(line3);
-    svg.appendChild(polyline2);
-
-    // Get all elements with the specified class name
-    var parentElements = document.querySelectorAll('.' + parentClassName);
-
-    // Inject the SVG into each parent element
-    parentElements.forEach(function (parentElement) {
-        parentElement.appendChild(svg.cloneNode(true));
+    slider.addEventListener('pointermove', (event) => {
+        if (event.pointerId !== pointerId) return;
+        moved = true;
+        cancelAnimationFrame(frame);
+        setPosition(positionFromEvent(event));
     });
+
+    function endDrag(event) {
+        if (event.pointerId !== pointerId) return;
+        if (event.type === 'pointerup' && event.pointerType === 'touch' && !moved) {
+            animateTo(positionFromEvent(event), 250);
+        }
+        pointerId = null;
+        slider.classList.remove('is-dragging');
+    }
+
+    slider.addEventListener('pointerup', endDrag);
+    slider.addEventListener('pointercancel', endDrag);
+
+    range.addEventListener('input', () => {
+        cancelAnimationFrame(frame);
+        setPosition(Number(range.value));
+    });
+
+    setPosition(position);
 }
 
-// Call the function for each parent element
-injectSVG('slider-button');
-injectSVG('slider-button1');
-injectSVG('slider-button2');
-injectSVG('slider-button3');
+document.querySelectorAll('.ba-slider').forEach(initBeforeAfter);
