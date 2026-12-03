@@ -73,7 +73,7 @@ function startWobble() {
 startWobble();
 
 
-// ----- Hero rotating word -----
+// ----- Hero rotating word (fades between words) -----
 
 const rotatingWords = ['HOME', 'GARAGE', 'YARD', 'BUSINESS'];
 const rotatingWord = document.getElementById('my_box');
@@ -84,8 +84,16 @@ if (rotatingWord) {
 
     setInterval(() => {
         wordIndex = (wordIndex + 1) % rotatingWords.length;
-        rotatingWord.textContent = rotatingWords[wordIndex];
-    }, 1000);
+        if (reduceMotion) {
+            rotatingWord.textContent = rotatingWords[wordIndex];
+            return;
+        }
+        rotatingWord.classList.add('is-leaving');
+        setTimeout(() => {
+            rotatingWord.textContent = rotatingWords[wordIndex];
+            rotatingWord.classList.remove('is-leaving');
+        }, 250);
+    }, 2000);
 }
 
 
@@ -144,6 +152,7 @@ function initBeforeAfter(slider) {
     let frame = null;
     let pointerId = null;
     let moved = false;
+    let touched = false;
 
     function setPosition(value) {
         position = clamp(value, 0, 100);
@@ -180,6 +189,7 @@ function initBeforeAfter(slider) {
 
     slider.addEventListener('pointerdown', (event) => {
         if (event.button !== 0) return;
+        touched = true;
         pointerId = event.pointerId;
         moved = false;
         slider.setPointerCapture(pointerId);
@@ -209,11 +219,74 @@ function initBeforeAfter(slider) {
     slider.addEventListener('pointercancel', endDrag);
 
     range.addEventListener('input', () => {
+        touched = true;
         cancelAnimationFrame(frame);
         setPosition(Number(range.value));
     });
 
+    // Small "peek" the first time a slider scrolls into view, so people know it moves.
+    async function peek() {
+        if (reduceMotion || touched) return;
+        for (const [target, duration] of [[30, 450], [70, 700], [50, 450]]) {
+            if (touched) return;
+            await animateTo(target, duration);
+        }
+    }
+
     setPosition(position);
+    return peek;
 }
 
-document.querySelectorAll('.ba-slider').forEach(initBeforeAfter);
+const sliders = document.querySelectorAll('.ba-slider');
+const peeks = new Map([...sliders].map((slider) => [slider, initBeforeAfter(slider)]));
+
+if ('IntersectionObserver' in window) {
+    const peekObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            peekObserver.unobserve(entry.target);
+            setTimeout(peeks.get(entry.target), 300);
+        });
+    }, { threshold: 0.6 });
+
+    sliders.forEach((slider) => peekObserver.observe(slider));
+}
+
+
+// ----- Fade sections in as they scroll into view -----
+
+const revealGroups = [
+    '.section2Head, .section3Heading, .section4Title, .section5Header, .section7title, .suTitle',
+    '.rentalText, .section5Para, .section6Para, .rentalImage, .avadiv, .rentNowButton, .mySwiper',
+    '.slideshowSlideWeb',
+    '.ba-item',
+    '.listItems',
+    '.part1',
+    '.phoneNUmberConnect, .contactform',
+];
+
+if (!reduceMotion && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            revealObserver.unobserve(entry.target);
+            entry.target.classList.add('is-visible');
+        });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    revealGroups.forEach((selector) => {
+        document.querySelectorAll(selector).forEach((element, index) => {
+            element.classList.add('reveal');
+            // Stagger items that sit side by side (cards, list items) a little.
+            element.style.setProperty('--reveal-delay', `${(index % 4) * 80}ms`);
+            // Hand the element back to its own styles (hover effects etc.) once it has faded in.
+            element.addEventListener('transitionend', function cleanUp(event) {
+                if (event.target !== element || event.propertyName !== 'opacity') return;
+                element.classList.remove('reveal', 'is-visible');
+                element.style.removeProperty('--reveal-delay');
+                element.removeEventListener('transitionend', cleanUp);
+            });
+            revealObserver.observe(element);
+        });
+    });
+}
